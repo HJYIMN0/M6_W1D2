@@ -40,7 +40,7 @@ public class Esercizio01 : MonoBehaviour
 
         #region switchcases
 
-        if (Input.GetKeyDown("Jump"))
+        if (Input.GetButtonDown("Jump"))
         {
             index = (index + 1) % 3;
             switch (index)
@@ -64,7 +64,7 @@ public class Esercizio01 : MonoBehaviour
     #region Modes
     public void Mode01()
     {
-        _pl.Stop();
+        _pl.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         ParticleSystem.MainModule main = _pl.main;
 
         main.duration = 5f;
@@ -79,7 +79,8 @@ public class Esercizio01 : MonoBehaviour
 
     public void Mode02()
     {
-        _pl.Stop();
+        _pl.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
         ParticleSystem.MainModule main = _pl.main;
         main.duration = 3f;
         main.startLifetime = 2f;
@@ -92,8 +93,9 @@ public class Esercizio01 : MonoBehaviour
 
     public void Mode03()
     {
-        _pl.Stop();
+        _pl.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         ParticleSystem.MainModule main = _pl.main;
+
         main.duration = 1f;
         main.startLifetime = 0.5f;
         main.startSpeed = 3f;
